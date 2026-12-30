@@ -76,7 +76,20 @@ final class AppModel {
         endBackgroundTask()
         nearby.start(as: myself)
         refreshReceived()
+        #if DEBUG
+        runSimulatorTest()
+        #endif
     }
+
+    #if DEBUG
+    /// scripts/simulator.sh has nobody to tap the buttons. Not in the released app.
+    private func runSimulatorTest() {
+        let environment = ProcessInfo.processInfo.environment
+        guard let address = environment["NAQIL_TEST_SEND_TO"], let endpoint = Nearby.endpoint(address: address), transfer == nil else { return }
+        let urls = received.map(\.url)
+        send(to: endpoint, named: address) { await Outbox.add(urls) }
+    }
+    #endif
 
     func wentToBackground() {
         // iOS closes listening sockets of a sleeping app, so they are opened anew on return.
@@ -222,6 +235,9 @@ final class AppModel {
             asking.fits = offer.totalSize < Self.freeSpace()
             guard let turn = begin(asking, session) else { return session.refuseAsBusy() }
             holder.turn = turn
+            #if DEBUG
+            if ProcessInfo.processInfo.environment["NAQIL_TEST_ACCEPT"] != nil { accept() }
+            #endif
         case .progress(let index, let bytes):
             guard holder.turn == turn, transfer?.isOver == false else { return }
             show(index, bytes)

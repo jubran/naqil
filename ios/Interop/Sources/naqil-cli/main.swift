@@ -2,9 +2,13 @@ import Foundation
 #if canImport(Glibc)
 import Glibc
 private let streamType = Int32(SOCK_STREAM.rawValue)
+private let systemSend = Glibc.send
+private let systemListen = Glibc.listen
 #else
 import Darwin
 private let streamType = SOCK_STREAM
+private let systemSend = Darwin.send
+private let systemListen = Darwin.listen
 #endif
 
 /// A plain socket, for tests only. The app uses Network.framework.
@@ -34,7 +38,7 @@ final class SocketStream: ByteStream, @unchecked Sendable {
             writes.async { [socket] in
                 var at = 0
                 while at < data.count {
-                    let put = data.withUnsafeBytes { Foundation.send(socket, $0.baseAddress! + at, data.count - at, 0) }
+                    let put = data.withUnsafeBytes { systemSend(socket, $0.baseAddress! + at, data.count - at, 0) }
                     guard put > 0 else { return done.resume(throwing: Failure.connectionLost) }
                     at += put
                 }
@@ -60,7 +64,7 @@ private func openSocket(port: UInt16, listen: Bool) -> Int32 {
     }
     guard result == 0 else { fatalError("socket: \(errno)") }
     guard listen else { return fd }
-    Foundation.listen(fd, 1)
+    _ = systemListen(fd, 1)
     return accept(fd, nil, nil)
 }
 

@@ -36,6 +36,7 @@ struct HomeView: View {
                 Section("الأجهزة القريبة") {
                     if model.nearby.isDenied {
                         Button("اسمح لناقل بالوصول إلى الشبكة المحلية") { openSettings() }
+                            .listRowBackground(Color("Card"))
                     } else if model.nearby.peers.isEmpty {
                         SearchingView()
                     }
@@ -46,6 +47,7 @@ struct HomeView: View {
                         typedAddress = ""
                         isTypingAddress = true
                     }
+                    .listRowBackground(Color("Card"))
                 }
                 if !model.received.isEmpty {
                     Section("المستلمة") {
@@ -253,7 +255,6 @@ private struct SearchingView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
-        .listRowBackground(Color.clear)
-        .listRowSeparator(.hidden)
+        .listRowBackground(Color("Card"))
     }
 }

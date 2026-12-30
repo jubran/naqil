@@ -1,0 +1,36 @@
+name: iPhone app builds
+on:
+  push:
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  build:
+    # Mac minutes count ten times on a private repository, so this builds once per push that touches ios/.
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && cd ios && xcodegen generate
+      - name: Build
+        run: |
+          set -o pipefail
+          cd ios
+          xcodebuild -project Naqil.xcodeproj -scheme Naqil -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | grep -E 'error:|warning:|BUILD'
+      - name: Screenshot
+        run: |
+          device=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([d['udid'] for r in json.load(sys.stdin)['devices'].values() for d in r if 'iPhone' in d['name']][-1])")
+          xcrun simctl boot "$device" && xcrun simctl bootstatus "$device" -b >/dev/null
+          xcrun simctl install "$device" ios/build/Build/Products/Debug-iphonesimulator/Naqil.app
+          xcrun simctl launch "$device" com.jubran.naqil && sleep 12
+          xcrun simctl io "$device" screenshot home.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: home
+          path: home.png
+          retention-days: 5

@@ -1,0 +1,361 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		017282F978AED9B5D454BFD9 /* Outbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 511B2C6C2CF6C9ACEFDC80F6 /* Outbox.swift */; };
+		05CEF6FAC2478CACDB457C73 /* SecureChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA99948BF36FB9D714376CB2 /* SecureChannel.swift */; };
+		0FFCCC572A661E6601E52C20 /* TransferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F8A42C3CB954DA46D3FB57F /* TransferView.swift */; };
+		13D4A26D8CA009C633D8A0A9 /* Sessions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8CA7AE7E8B765824A9D3B68 /* Sessions.swift */; };
+		3EF01FCCA6D1BF3B46624893 /* NaqilApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 375D9142E4EB9AD66DCD37AA /* NaqilApp.swift */; };
+		602A0BF241026AAF8B27743A /* Names.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55ACC4C1B60A6840FBD1502A /* Names.swift */; };
+		6B8C2B698966A3A3F5416082 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 899621B9D621A852277D903A /* HomeView.swift */; };
+		7EA21E658C32999F4EDE378E /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 711E26BD1111AA0EDF39BC3B /* AppModel.swift */; };
+		AD6D4C3D1DCBCC6EE45B4908 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 081FAFD9F9B5787E315B1E53 /* Assets.xcassets */; };
+		CFEF144CB9B77D91C7325F7A /* Nearby.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AFF2467CE9047311D5C6425 /* Nearby.swift */; };
+		D7A10354839D2EF555659CD1 /* FolderSink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 481BE6209CE7DF08AC8CE109 /* FolderSink.swift */; };
+		F94A65D8C155CB74876D6BC9 /* Texts.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9135BA22E96CC3506C53F27 /* Texts.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		081FAFD9F9B5787E315B1E53 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0F8A42C3CB954DA46D3FB57F /* TransferView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferView.swift; sourceTree = "<group>"; };
+		298788E43BB97918D22DB0F6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		375D9142E4EB9AD66DCD37AA /* NaqilApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NaqilApp.swift; sourceTree = "<group>"; };
+		3AFF2467CE9047311D5C6425 /* Nearby.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Nearby.swift; sourceTree = "<group>"; };
+		481BE6209CE7DF08AC8CE109 /* FolderSink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderSink.swift; sourceTree = "<group>"; };
+		511B2C6C2CF6C9ACEFDC80F6 /* Outbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Outbox.swift; sourceTree = "<group>"; };
+		55ACC4C1B60A6840FBD1502A /* Names.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Names.swift; sourceTree = "<group>"; };
+		711E26BD1111AA0EDF39BC3B /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		899621B9D621A852277D903A /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		AA99948BF36FB9D714376CB2 /* SecureChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureChannel.swift; sourceTree = "<group>"; };
+		C9135BA22E96CC3506C53F27 /* Texts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Texts.swift; sourceTree = "<group>"; };
+		CCFC3FC122C3DF61B2DDAFA9 /* Naqil.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Naqil.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F8CA7AE7E8B765824A9D3B68 /* Sessions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sessions.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		01928055134F77C0B9892496 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CCFC3FC122C3DF61B2DDAFA9 /* Naqil.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		61B9FCE08D41DBECAA15B4FC /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				481BE6209CE7DF08AC8CE109 /* FolderSink.swift */,
+				55ACC4C1B60A6840FBD1502A /* Names.swift */,
+				AA99948BF36FB9D714376CB2 /* SecureChannel.swift */,
+				F8CA7AE7E8B765824A9D3B68 /* Sessions.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		EA0E30899829234673BD8116 /* Naqil */ = {
+			isa = PBXGroup;
+			children = (
+				711E26BD1111AA0EDF39BC3B /* AppModel.swift */,
+				081FAFD9F9B5787E315B1E53 /* Assets.xcassets */,
+				899621B9D621A852277D903A /* HomeView.swift */,
+				298788E43BB97918D22DB0F6 /* Info.plist */,
+				375D9142E4EB9AD66DCD37AA /* NaqilApp.swift */,
+				3AFF2467CE9047311D5C6425 /* Nearby.swift */,
+				511B2C6C2CF6C9ACEFDC80F6 /* Outbox.swift */,
+				C9135BA22E96CC3506C53F27 /* Texts.swift */,
+				0F8A42C3CB954DA46D3FB57F /* TransferView.swift */,
+				61B9FCE08D41DBECAA15B4FC /* Core */,
+			);
+			path = Naqil;
+			sourceTree = "<group>";
+		};
+		F3CBCF7FD388D280F104C517 = {
+			isa = PBXGroup;
+			children = (
+				EA0E30899829234673BD8116 /* Naqil */,
+				01928055134F77C0B9892496 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D53C7450BC08BF22808E730B /* Naqil */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C94A0935837CFE0C1D85EE49 /* Build configuration list for PBXNativeTarget "Naqil" */;
+			buildPhases = (
+				DAF881ED3555A33F49CACFF0 /* Sources */,
+				B25690709DA51510D5A3C14D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Naqil;
+			packageProductDependencies = (
+			);
+			productName = Naqil;
+			productReference = CCFC3FC122C3DF61B2DDAFA9 /* Naqil.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4D6E588F2C31E256C1865B4B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					D53C7450BC08BF22808E730B = {
+						DevelopmentTeam = BM492RWXB9;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 77E289E0FAE9BAD990F274EA /* Build configuration list for PBXProject "Naqil" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ar;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				ar,
+			);
+			mainGroup = F3CBCF7FD388D280F104C517;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D53C7450BC08BF22808E730B /* Naqil */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B25690709DA51510D5A3C14D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AD6D4C3D1DCBCC6EE45B4908 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DAF881ED3555A33F49CACFF0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7EA21E658C32999F4EDE378E /* AppModel.swift in Sources */,
+				D7A10354839D2EF555659CD1 /* FolderSink.swift in Sources */,
+				6B8C2B698966A3A3F5416082 /* HomeView.swift in Sources */,
+				602A0BF241026AAF8B27743A /* Names.swift in Sources */,
+				3EF01FCCA6D1BF3B46624893 /* NaqilApp.swift in Sources */,
+				CFEF144CB9B77D91C7325F7A /* Nearby.swift in Sources */,
+				017282F978AED9B5D454BFD9 /* Outbox.swift in Sources */,
+				05CEF6FAC2478CACDB457C73 /* SecureChannel.swift in Sources */,
+				13D4A26D8CA009C633D8A0A9 /* Sessions.swift in Sources */,
+				F94A65D8C155CB74876D6BC9 /* Texts.swift in Sources */,
+				0FFCCC572A661E6601E52C20 /* TransferView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		19DCF31C5395004D36358941 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		2CD34E277B2755D644793199 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = BM492RWXB9;
+				INFOPLIST_FILE = Naqil/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jubran.naqil;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		450476B86C472067846D1987 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = BM492RWXB9;
+				INFOPLIST_FILE = Naqil/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jubran.naqil;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A6291FA2561A359E63D91CD6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		77E289E0FAE9BAD990F274EA /* Build configuration list for PBXProject "Naqil" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A6291FA2561A359E63D91CD6 /* Debug */,
+				19DCF31C5395004D36358941 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C94A0935837CFE0C1D85EE49 /* Build configuration list for PBXNativeTarget "Naqil" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				450476B86C472067846D1987 /* Debug */,
+				2CD34E277B2755D644793199 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4D6E588F2C31E256C1865B4B /* Project object */;
+}

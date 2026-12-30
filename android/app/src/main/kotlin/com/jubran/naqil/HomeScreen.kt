@@ -76,6 +76,7 @@ class HomeActions(
     val open: (SavedFile) -> Unit = {},
     val share: (SavedFile) -> Unit = {},
     val delete: (SavedFile) -> Unit = {},
+    val update: () -> Unit = {},
 )
 
 private val card = RoundedCornerShape(20.dp)
@@ -88,6 +89,7 @@ fun HomeScreen(
     received: List<SavedFile>,
     sharedCount: Int,
     actions: HomeActions,
+    updateReady: Boolean = false,
 ) {
     var picking by remember { mutableStateOf<Target?>(null) }
     var renaming by remember { mutableStateOf(false) }
@@ -103,6 +105,7 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item { Header(deviceName, address) { renaming = true } }
+            if (updateReady) item { UpdateBanner(actions.update) }
             if (sharedCount > 0) item { SharedBanner(sharedCount, actions.dropShared) }
 
             item { SectionTitle("الأجهزة القريبة") }
@@ -178,6 +181,19 @@ private fun SharedBanner(count: Int, drop: () -> Unit) {
                 style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSecondaryContainer,
             )
             IconButton(onClick = drop) { Icon(Icons.Rounded.Close, "إلغاء", tint = MaterialTheme.colorScheme.onSecondaryContainer) }
+        }
+    }
+}
+
+@Composable
+private fun UpdateBanner(update: () -> Unit) {
+    Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = card) {
+        Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                "تحديث ناقل جاهز", Modifier.weight(1f).padding(vertical = 14.dp),
+                style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            TextButton(onClick = update) { Text("تثبيت") }
         }
     }
 }

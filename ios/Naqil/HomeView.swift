@@ -95,7 +95,7 @@ struct HomeView: View {
         }
         .quickLookPreview($preview)
         .overlay {
-            if let transfer = model.transfer { TransferView(transfer: transfer) }
+            if let transfer = model.transfer { TransferView(transfer: transfer) { preview = $0 } }
         }
     }
 

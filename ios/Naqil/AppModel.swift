@@ -20,6 +20,8 @@ struct Transfer {
     var bytes: Int64 = 0
     var bytesPerSecond: Int64 = 0
     var fits = true
+    /// What arrived, once it is over.
+    var saved: [URL] = []
     var problem: Problem?
 
     var isOver: Bool { phase == .done || phase == .failed }
@@ -207,7 +209,8 @@ final class AppModel {
         let stream = ConnectionStream(connection)
         let holder = Holder()
         let progress = Throttle()
-        let session = ReceiveSession(stream: stream, sink: FolderSink(folder: Self.folder)) { [weak self] event in
+        let sink = FolderSink(folder: Self.folder)
+        let session = ReceiveSession(stream: stream, sink: sink) { [weak self] event in
             if case .progress = event, !progress.isDue() { return }
             Task { @MainActor in self?.handle(event, holder) }
         }
@@ -216,10 +219,10 @@ final class AppModel {
             do { try await stream.open() } catch { return }
             do {
                 try await session.run()
-                if let turn = holder.turn { end(turn, nil) }
+                if let turn = holder.turn { end(turn, nil, sink.saved) }
             } catch {
                 holder.isOver = true
-                if let turn = holder.turn { end(turn, .failure(error as? Failure ?? .connectionLost)) }
+                if let turn = holder.turn { end(turn, .failure(error as? Failure ?? .connectionLost), sink.saved) }
             }
         }
     }
@@ -300,10 +303,11 @@ final class AppModel {
         }
     }
 
-    private func end(_ turn: Int, _ problem: Problem?) {
+    private func end(_ turn: Int, _ problem: Problem?, _ saved: [URL] = []) {
         refreshReceived()
         guard turn == self.turn, transfer != nil else { return }
         session = nil
+        transfer?.saved = saved
         if let problem {
             transfer?.phase = .failed
             transfer?.problem = problem

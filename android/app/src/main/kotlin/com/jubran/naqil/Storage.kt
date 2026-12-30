@@ -18,14 +18,19 @@ import com.jubran.naqil.core.OutgoingFile
 import java.io.IOException
 import java.io.OutputStream
 
-data class SavedFile(val uri: Uri, val name: String, val size: Long, val mime: String)
+data class SavedFile(val uri: Uri, val name: String, val size: Long, val mime: String) {
+    val isApp get() = mime == "application/vnd.android.package-archive"
+}
 
 private val collection: Uri get() = MediaStore.Downloads.EXTERNAL_CONTENT_URI
 private val folder = Environment.DIRECTORY_DOWNLOADS + "/Naqil"
 
 /** Saves received files in Download/Naqil. Other apps see a file only once it is complete. */
 class DownloadsSink(private val resolver: ContentResolver) : FileSink {
+    /** The finished files, in order. */
+    val saved = mutableListOf<SavedFile>()
     private var uri: Uri? = null
+    private var info: FileInfo? = null
     private var stream: OutputStream? = null
 
     override fun begin(file: FileInfo) = saving {
@@ -37,6 +42,7 @@ class DownloadsSink(private val resolver: ContentResolver) : FileSink {
         }
         val target = resolver.insert(collection, values) ?: throw IOException("insert")
         uri = target
+        info = file
         stream = resolver.openOutputStream(target) ?: throw IOException("open")
     }
 
@@ -46,6 +52,11 @@ class DownloadsSink(private val resolver: ContentResolver) : FileSink {
         stream?.close()
         stream = null
         resolver.update(uri!!, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
+        // The system renames a file whose name is taken.
+        val name = runCatching {
+            resolver.query(uri!!, arrayOf(MediaStore.Downloads.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
+        }.getOrNull() ?: info!!.name
+        saved += SavedFile(uri!!, name, info!!.size, mimeOf(name))
         uri = null
     }
 

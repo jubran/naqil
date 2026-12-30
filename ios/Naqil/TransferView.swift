@@ -4,6 +4,7 @@ import SwiftUI
 struct TransferView: View {
     @Environment(AppModel.self) private var model
     let transfer: Transfer
+    let open: (URL) -> Void
 
     var body: some View {
         VStack(spacing: 16) {
@@ -35,6 +36,7 @@ struct TransferView: View {
                 code
                 files
             case .moving: details
+            case .done where transfer.saved.count > 1, .failed where !transfer.saved.isEmpty: arrived
             default: EmptyView()
             }
         }
@@ -80,6 +82,25 @@ struct TransferView: View {
         .background(Color("Card"), in: .rect(cornerRadius: 20))
     }
 
+    private var arrived: some View {
+        VStack(spacing: 0) {
+            ForEach(transfer.saved, id: \.self) { url in
+                Button { open(url) } label: {
+                    HStack(spacing: 12) {
+                        Text(url.lastPathComponent).foregroundStyle(Color.primary).lineLimit(1).truncationMode(.middle)
+                        Spacer(minLength: 0)
+                        Text("فتح").font(.subheadline.weight(.semibold))
+                    }
+                    .frame(minHeight: 48)
+                    .contentShape(.rect)
+                }
+            }
+        }
+        .padding(.horizontal, 18)
+        .padding(.vertical, 8)
+        .background(Color("Card"), in: .rect(cornerRadius: 20))
+    }
+
     private var ring: some View {
         ZStack {
             Circle().stroke(Color.accentColor.opacity(0.16), lineWidth: 12)
@@ -122,6 +143,9 @@ struct TransferView: View {
             if transfer.phase == .asking {
                 filled("قبول") { model.accept() }.disabled(!transfer.fits)
                 outlined("رفض") { model.reject() }
+            } else if transfer.phase == .done, transfer.saved.count == 1 {
+                filled("فتح") { open(transfer.saved[0]) }
+                outlined("تم") { model.dismiss() }
             } else if transfer.isOver {
                 filled("تم") { model.dismiss() }
             } else {

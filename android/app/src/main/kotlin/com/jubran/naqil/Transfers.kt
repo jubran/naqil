@@ -39,6 +39,8 @@ data class Transfer(
     val bytes: Long = 0,
     val bytesPerSecond: Long = 0,
     val fits: Boolean = true,
+    /** What arrived, once it is over. */
+    val saved: List<SavedFile> = emptyList(),
     val problem: Problem? = null,
 ) {
     val isOver get() = phase == Phase.DONE || phase == Phase.FAILED
@@ -52,6 +54,7 @@ class Transfers(private val app: Application) {
     private val main = Handler(Looper.getMainLooper())
     private val handshakes = Semaphore(4)
     val nearby = Nearby(app, ::onConnection)
+    val updater = Updater(app)
 
     private val _current = MutableStateFlow<Transfer?>(null)
     val current: StateFlow<Transfer?> = _current
@@ -71,14 +74,25 @@ class Transfers(private val app: Application) {
 
     private val stopNearby = Runnable { nearby.stop() }
 
+    @Volatile private var isVisible = false
+    /** Nobody is looking at the app and nothing is moving, so it can be replaced. */
+    val isIdle get() = !isVisible && _current.value?.isOver != false
+
     fun onVisible() {
+        isVisible = true
+        UpdateJob.notNow(app)
+        thread { updater.check() }
         main.removeCallbacks(stopNearby)
         nearby.start(PeerName(_deviceName.value, id, 'a'))
         refreshReceived()
     }
 
     /** Waits a little: picking files also hides the screen, and the other device should keep seeing us. */
-    fun onHidden() { main.postDelayed(stopNearby, 60_000) }
+    fun onHidden() {
+        isVisible = false
+        main.postDelayed(stopNearby, 60_000)
+        UpdateJob.soon(app)
+    }
 
     fun rename(raw: String) {
         val name = cleanLabel(raw).ifEmpty { defaultName() }
@@ -125,7 +139,8 @@ class Transfers(private val app: Application) {
             var turn: Int? = null
             var meter: Meter? = null
             lateinit var session: ReceiveSession
-            session = ReceiveSession(socket, DownloadsSink(app.contentResolver), object : ReceiveSession.Listener {
+            val sink = DownloadsSink(app.contentResolver)
+            session = ReceiveSession(socket, sink, object : ReceiveSession.Listener {
                 override fun onOffer(offer: Offer, code: String) {
                     val mine = begin(
                         Transfer(
@@ -143,7 +158,7 @@ class Transfers(private val app: Application) {
             })
             try {
                 val problem = result(session)
-                turn?.let { end(it, problem) }
+                turn?.let { end(it, problem, sink.saved) }
             } finally {
                 handshakes.release()
             }
@@ -224,12 +239,13 @@ class Transfers(private val app: Application) {
         }
     }
 
-    private fun end(turn: Int, problem: Problem?) {
+    private fun end(turn: Int, problem: Problem?, saved: List<SavedFile> = emptyList()) {
         synchronized(this) {
             if (turn != this.turn) return@synchronized
             session = null
             update(turn) {
-                if (problem == null) it.copy(phase = Phase.DONE, bytes = it.total) else it.copy(phase = Phase.FAILED, problem = problem)
+                val over = it.copy(saved = saved)
+                if (problem == null) over.copy(phase = Phase.DONE, bytes = it.total) else over.copy(phase = Phase.FAILED, problem = problem)
             }
             TransferService.stop(app)
         }
@@ -265,4 +281,9 @@ class Transfers(private val app: Application) {
 
 class NaqilApp : Application() {
     val transfers by lazy { Transfers(this) }
+
+    override fun onCreate() {
+        super.onCreate()
+        UpdateJob.schedule(this)
+    }
 }

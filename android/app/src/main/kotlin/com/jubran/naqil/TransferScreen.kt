@@ -3,6 +3,7 @@ package com.jubran.naqil
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,7 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun TransferScreen(transfer: Transfer, accept: () -> Unit, reject: () -> Unit, cancel: () -> Unit, close: () -> Unit) {
+fun TransferScreen(transfer: Transfer, accept: () -> Unit, reject: () -> Unit, cancel: () -> Unit, close: () -> Unit, open: (SavedFile) -> Unit) {
     val activity = LocalActivity.current
     DisposableEffect(transfer.isOver) {
         if (!transfer.isOver) activity?.window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -70,10 +71,11 @@ fun TransferScreen(transfer: Transfer, accept: () -> Unit, reject: () -> Unit, c
                 when (transfer.phase) {
                     Phase.WAITING, Phase.ASKING -> { Code(transfer.code); Files(transfer) }
                     Phase.MOVING -> Details(transfer)
+                    Phase.DONE, Phase.FAILED -> if (transfer.saved.size > 1 || transfer.phase == Phase.FAILED) Arrived(transfer.saved, open)
                     else -> {}
                 }
             }
-            Buttons(transfer, accept, reject, cancel, close)
+            Buttons(transfer, accept, reject, cancel, close, open)
         }
     }
 }
@@ -113,6 +115,24 @@ private fun Files(transfer: Transfer) {
 }
 
 @Composable
+private fun Arrived(files: List<SavedFile>, open: (SavedFile) -> Unit) {
+    if (files.isEmpty()) return
+    Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainer, shape = RoundedCornerShape(20.dp)) {
+        Column(Modifier.padding(vertical = 8.dp)) {
+            files.forEach { file ->
+                Row(
+                    Modifier.fillMaxWidth().clickable { open(file) }.heightIn(min = 52.dp).padding(horizontal = 18.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(file.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                    Text(openText(file), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun ProgressRing(transfer: Transfer) {
     val fraction = if (transfer.total > 0) (transfer.bytes.toFloat() / transfer.total).coerceIn(0f, 1f) else 0f
     Box(contentAlignment = Alignment.Center) {
@@ -143,13 +163,18 @@ private fun Details(transfer: Transfer) {
 }
 
 @Composable
-private fun Buttons(transfer: Transfer, accept: () -> Unit, reject: () -> Unit, cancel: () -> Unit, close: () -> Unit) {
+private fun Buttons(transfer: Transfer, accept: () -> Unit, reject: () -> Unit, cancel: () -> Unit, close: () -> Unit, open: (SavedFile) -> Unit) {
     val size = Modifier.heightIn(min = 56.dp)
     Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         when {
             transfer.phase == Phase.ASKING -> {
                 Button(accept, size.weight(1f), enabled = transfer.fits) { Text("قبول", style = MaterialTheme.typography.titleMedium) }
                 OutlinedButton(reject, size.weight(1f)) { Text("رفض", style = MaterialTheme.typography.titleMedium) }
+            }
+            transfer.phase == Phase.DONE && transfer.saved.size == 1 -> {
+                val file = transfer.saved.single()
+                Button({ open(file) }, size.weight(1f)) { Text(openText(file), style = MaterialTheme.typography.titleMedium) }
+                OutlinedButton(close, size.weight(1f)) { Text("تم", style = MaterialTheme.typography.titleMedium) }
             }
             transfer.isOver -> Button(close, size.weight(1f)) { Text("تم", style = MaterialTheme.typography.titleMedium) }
             else -> OutlinedButton(cancel, size.weight(1f)) { Text("إلغاء", style = MaterialTheme.typography.titleMedium) }

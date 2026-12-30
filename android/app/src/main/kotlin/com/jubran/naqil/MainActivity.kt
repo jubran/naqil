@@ -41,6 +41,8 @@ class MainActivity : ComponentActivity() {
             val received by transfers.received.collectAsStateWithLifecycle()
             val transfer by transfers.current.collectAsStateWithLifecycle()
 
+            val update by transfers.updater.ready.collectAsStateWithLifecycle()
+
             var target by remember { mutableStateOf<Target?>(null) }
             fun send(to: Target?, uris: List<Uri>) {
                 if (uris.isEmpty()) return
@@ -63,12 +65,14 @@ class MainActivity : ComponentActivity() {
                         pickMedia = { target = it; media.launch(PickVisualMediaRequest(PickVisualMedia.ImageAndVideo)) },
                         pickFiles = { target = it; documents.launch(arrayOf("*/*")) },
                         open = ::open, share = ::share, delete = transfers::delete,
+                        update = { transfers.updater.install(silently = false) },
                     ),
+                    updateReady = update,
                 )
                 transfer?.let {
                     TransferScreen(
                         it, accept = transfers::accept, reject = transfers::reject,
-                        cancel = transfers::cancel, close = transfers::dismiss,
+                        cancel = transfers::cancel, close = transfers::dismiss, open = ::open,
                     )
                 }
             }

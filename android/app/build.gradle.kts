@@ -21,8 +21,8 @@ android {
         minSdk = 29
         // From target 37 Android asks people for the local network permission: add ACCESS_LOCAL_NETWORK then.
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     signingConfigs {

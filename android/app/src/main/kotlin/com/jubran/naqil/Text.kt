@@ -22,6 +22,8 @@ fun filesText(count: Int): String = when {
     else -> "$count ملف"
 }
 
+fun openText(file: SavedFile) = if (file.isApp) "تثبيت" else "فتح"
+
 fun timeLeftText(transfer: Transfer): String? {
     if (transfer.bytesPerSecond <= 0) return null
     val seconds = (transfer.total - transfer.bytes) / transfer.bytesPerSecond

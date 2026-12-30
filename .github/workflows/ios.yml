@@ -1,7 +1,5 @@
 name: iPhone app builds
 on:
-  push:
-    paths: ["ios/**", "scripts/simulator.sh", ".github/workflows/ios.yml"]
   workflow_dispatch:
 concurrency:
   group: ios-${{ github.ref }}
@@ -10,7 +8,7 @@ permissions:
   contents: read
 jobs:
   build:
-    # Mac minutes count ten times on a private repository, so this builds once per push that touches ios/.
+    # Mac minutes count ten times on a private repository, so this starts by hand only.
     runs-on: macos-latest
     timeout-minutes: 20
     steps:
